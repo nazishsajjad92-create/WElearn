@@ -1,0 +1,1444 @@
+<!-- =========================================================================
+     WORDPRESS HTML-ONLY VERSION (Custom HTML Block / Elementor HTML Widget)
+     - Paste EVERYTHING in this file into a WordPress "Custom HTML" block.
+     - No <html>, <head>, or <body> tags so it stays safe inside WordPress.
+     - All styles and scripts are isolated under #hf-site so they won't clash
+       with your WordPress theme.
+     - Every visible word is plain text marked with "EDIT:" comments.
+     ========================================================================= -->
+
+<style>
+  /* === EASY THEME SETTINGS — Change colors, fonts, or roundness here === */
+  #hf-site {
+    --hf-bg: #070911;
+    --hf-surface: rgba(255, 255, 255, 0.045);
+    --hf-surface-hover: rgba(255, 255, 255, 0.08);
+    --hf-border: rgba(255, 255, 255, 0.11);
+    --hf-border-strong: rgba(255, 255, 255, 0.24);
+    --hf-text: #f4f6fb;
+    --hf-muted: #a6b0c8;
+    --hf-accent: #6ee7ff;
+    --hf-accent-2: #8b7bff;
+    --hf-warm: #ffb088;
+    --hf-radius: 20px;
+    --hf-max-w: 1140px;
+    --hf-font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --hf-font-display: "Space Grotesk", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    position: relative;
+    background-color: var(--hf-bg);
+    color: var(--hf-text);
+    font-family: var(--hf-font-body);
+    line-height: 1.65;
+    overflow: hidden;
+    border-radius: 0;
+    isolation: isolate;
+    -webkit-font-smoothing: antialiased;
+  }
+  #hf-site *, #hf-site *::before, #hf-site *::after {
+    box-sizing: border-box;
+  }
+  #hf-site a {
+    color: inherit;
+    text-decoration: none;
+  }
+  #hf-site .hf-ambient {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  #hf-site .hf-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.6;
+  }
+  #hf-site .hf-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: 0.34;
+    animation: hfFloatOrb 18s ease-in-out infinite alternate;
+  }
+  #hf-site .hf-orb-1 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--hf-accent-2), transparent 70%);
+    top: -120px;
+    left: -100px;
+  }
+  #hf-site .hf-orb-2 {
+    width: 440px;
+    height: 440px;
+    background: radial-gradient(circle, var(--hf-accent), transparent 70%);
+    top: 24%;
+    right: -120px;
+    animation-delay: -6s;
+  }
+  #hf-site .hf-orb-3 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, var(--hf-warm), transparent 72%);
+    bottom: -100px;
+    left: 28%;
+    opacity: 0.22;
+    animation-delay: -11s;
+  }
+  #hf-site .hf-grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 30%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 25%, #000 30%, transparent 100%);
+  }
+  @keyframes hfFloatOrb {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(30px, 24px, 0) scale(1.06); }
+    100% { transform: translate3d(-22px, 42px, 0) scale(0.96); }
+  }
+  #hf-site .hf-container {
+    width: 100%;
+    max-width: var(--hf-max-w);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  #hf-site .hf-section {
+    padding: 78px 0;
+    position: relative;
+  }
+  #hf-site .hf-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--hf-accent);
+    margin-bottom: 14px;
+  }
+  #hf-site .hf-eyebrow::before {
+    content: "";
+    width: 18px;
+    height: 2px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--hf-accent), var(--hf-warm));
+  }
+  #hf-site .hf-title {
+    font-family: var(--hf-font-display);
+    font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+    color: var(--hf-text);
+    margin: 0 0 16px;
+    font-weight: 700;
+  }
+  #hf-site .hf-subtitle {
+    color: var(--hf-muted);
+    font-size: 1.05rem;
+    max-width: 620px;
+    margin: 0;
+  }
+  /* Navigation Bar */
+  #hf-site .hf-header {
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(7, 9, 17, 0.65);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    position: relative;
+    z-index: 20;
+  }
+  #hf-site .hf-nav-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  #hf-site .hf-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    font-family: var(--hf-font-display);
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--hf-text);
+  }
+  #hf-site .hf-brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--hf-accent), var(--hf-accent-2) 60%, var(--hf-warm));
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 22px rgba(110, 231, 255, 0.32);
+  }
+  #hf-site .hf-brand-mark::after {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    border: 2px solid #070911;
+    transform: rotate(45deg);
+  }
+  #hf-site .hf-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  #hf-site .hf-nav-links a {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--hf-muted);
+    transition: color 0.2s ease;
+  }
+  #hf-site .hf-nav-links a:hover {
+    color: var(--hf-text);
+  }
+  #hf-site .hf-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  #hf-site .hf-menu-toggle {
+    display: none;
+    background: var(--hf-surface);
+    border: 1px solid var(--hf-border);
+    color: var(--hf-text);
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+  /* Buttons */
+  #hf-site .hf-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 24px;
+    border-radius: 999px;
+    font-family: var(--hf-font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+  }
+  #hf-site .hf-btn-sm {
+    padding: 10px 18px;
+    font-size: 0.88rem;
+  }
+  #hf-site .hf-btn-primary {
+    background: linear-gradient(135deg, var(--hf-accent), var(--hf-accent-2));
+    color: #060913;
+    box-shadow: 0 10px 30px rgba(110, 231, 255, 0.22);
+  }
+  #hf-site .hf-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgba(110, 231, 255, 0.36);
+  }
+  #hf-site .hf-btn-ghost {
+    background: var(--hf-surface);
+    color: var(--hf-text);
+    border-color: var(--hf-border);
+  }
+  #hf-site .hf-btn-ghost:hover {
+    background: var(--hf-surface-hover);
+    border-color: var(--hf-border-strong);
+    transform: translateY(-2px);
+  }
+  /* Hero */
+  #hf-site .hf-hero {
+    padding: 76px 0 64px;
+  }
+  #hf-site .hf-hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 44px;
+    align-items: center;
+  }
+  #hf-site .hf-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 15px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--hf-border);
+    font-size: 0.85rem;
+    color: var(--hf-muted);
+    margin-bottom: 22px;
+  }
+  #hf-site .hf-pulse-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #4ade80;
+    animation: hfPulseRing 2.2s infinite;
+  }
+  @keyframes hfPulseRing {
+    0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55); }
+    70% { box-shadow: 0 0 0 10px rgba(74, 222, 128, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+  }
+  #hf-site .hf-hero h1 {
+    font-family: var(--hf-font-display);
+    font-size: clamp(2.4rem, 5.2vw, 4rem);
+    line-height: 1.07;
+    letter-spacing: -0.03em;
+    color: var(--hf-text);
+    margin: 0 0 22px;
+    font-weight: 700;
+  }
+  #hf-site .hf-gradient-text {
+    background: linear-gradient(120deg, var(--hf-accent) 0%, #c8b6ff 48%, var(--hf-warm) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: hfShimmerFlow 6s ease-in-out infinite alternate;
+  }
+  @keyframes hfShimmerFlow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+  }
+  #hf-site .hf-hero-copy {
+    font-size: 1.1rem;
+    color: var(--hf-muted);
+    max-width: 540px;
+    margin: 0 0 30px;
+  }
+  #hf-site .hf-hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+  #hf-site .hf-hero-note {
+    font-size: 0.88rem;
+    color: var(--hf-muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  #hf-site .hf-warm-badge {
+    color: var(--hf-warm);
+    font-weight: 600;
+  }
+  #hf-site .hf-hero-card {
+    position: relative;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+    border: 1px solid var(--hf-border);
+    border-radius: 26px;
+    padding: 28px;
+    backdrop-filter: blur(18px);
+    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.45);
+    animation: hfGentleFloat 6s ease-in-out infinite;
+  }
+  @keyframes hfGentleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+  }
+  #hf-site .hf-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--hf-border);
+  }
+  #hf-site .hf-mini-dots {
+    display: flex;
+    gap: 7px;
+  }
+  #hf-site .hf-mini-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  #hf-site .hf-mini-dots span:nth-child(1) { background: var(--hf-warm); }
+  #hf-site .hf-mini-dots span:nth-child(2) { background: var(--hf-accent); }
+  #hf-site .hf-mini-dots span:nth-child(3) { background: var(--hf-accent-2); }
+  #hf-site .hf-mini-tag {
+    font-size: 0.78rem;
+    color: var(--hf-accent);
+    background: rgba(110, 231, 255, 0.1);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  #hf-site .hf-stat-list {
+    display: grid;
+    gap: 15px;
+  }
+  #hf-site .hf-stat-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 15px 16px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+  #hf-site .hf-stat-item:hover {
+    transform: translateX(4px);
+    border-color: rgba(110, 231, 255, 0.35);
+  }
+  #hf-site .hf-stat-label {
+    font-size: 0.88rem;
+    color: var(--hf-muted);
+  }
+  #hf-site .hf-stat-value {
+    font-family: var(--hf-font-display);
+    font-size: 1.38rem;
+    font-weight: 700;
+    color: var(--hf-text);
+  }
+  /* Grids & Glass Cards */
+  #hf-site .hf-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 40px;
+  }
+  #hf-site .hf-split-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 44px;
+    align-items: center;
+  }
+  #hf-site .hf-card {
+    position: relative;
+    background: var(--hf-surface);
+    border: 1px solid var(--hf-border);
+    border-radius: var(--hf-radius);
+    padding: 28px;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background 0.3s ease;
+    overflow: hidden;
+  }
+  #hf-site .hf-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(110, 231, 255, 0.12), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  #hf-site .hf-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(110, 231, 255, 0.35);
+    background: var(--hf-surface-hover);
+  }
+  #hf-site .hf-card:hover::after {
+    opacity: 1;
+  }
+  #hf-site .hf-icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, rgba(110, 231, 255, 0.14), rgba(139, 123, 255, 0.16));
+    border: 1px solid rgba(110, 231, 255, 0.22);
+    color: var(--hf-accent);
+    margin-bottom: 18px;
+  }
+  #hf-site .hf-icon-box.warm {
+    background: linear-gradient(135deg, rgba(255, 176, 136, 0.16), rgba(139, 123, 255, 0.14));
+    border-color: rgba(255, 176, 136, 0.28);
+    color: var(--hf-warm);
+  }
+  #hf-site .hf-card h3 {
+    font-family: var(--hf-font-display);
+    font-size: 1.22rem;
+    color: var(--hf-text);
+    margin: 0 0 10px;
+  }
+  #hf-site .hf-card p {
+    color: var(--hf-muted);
+    font-size: 0.95rem;
+    margin: 0;
+  }
+  #hf-site .hf-clean-list {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0 0;
+    display: grid;
+    gap: 8px;
+  }
+  #hf-site .hf-clean-list li {
+    font-size: 0.9rem;
+    color: var(--hf-muted);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  #hf-site .hf-clean-list li::before {
+    content: "→";
+    color: var(--hf-accent);
+    font-weight: 700;
+  }
+  /* Principles */
+  #hf-site .hf-principles {
+    display: grid;
+    gap: 16px;
+  }
+  #hf-site .hf-principle {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    padding: 22px;
+    border-radius: 18px;
+    background: var(--hf-surface);
+    border: 1px solid var(--hf-border);
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+  #hf-site .hf-principle:hover {
+    border-color: rgba(255, 176, 136, 0.4);
+    transform: translateX(4px);
+  }
+  #hf-site .hf-principle-num {
+    font-family: var(--hf-font-display);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--hf-warm);
+    background: rgba(255, 176, 136, 0.12);
+    border: 1px solid rgba(255, 176, 136, 0.24);
+    padding: 6px 11px;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+  #hf-site .hf-principle h4 {
+    margin: 0 0 6px;
+    font-family: var(--hf-font-display);
+    font-size: 1.08rem;
+    color: var(--hf-text);
+  }
+  #hf-site .hf-principle p {
+    margin: 0;
+    color: var(--hf-muted);
+    font-size: 0.93rem;
+  }
+  /* Tabs */
+  #hf-site .hf-tabs-shell {
+    margin-top: 36px;
+    background: var(--hf-surface);
+    border: 1px solid var(--hf-border);
+    border-radius: 24px;
+    padding: 28px;
+    backdrop-filter: blur(12px);
+  }
+  #hf-site .hf-tab-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  #hf-site .hf-tab-btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--hf-border);
+    color: var(--hf-muted);
+    padding: 11px 20px;
+    border-radius: 999px;
+    font-family: var(--hf-font-body);
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  #hf-site .hf-tab-btn:hover {
+    color: var(--hf-text);
+    border-color: var(--hf-border-strong);
+  }
+  #hf-site .hf-tab-btn.active {
+    background: linear-gradient(135deg, rgba(110, 231, 255, 0.18), rgba(139, 123, 255, 0.22));
+    border-color: rgba(110, 231, 255, 0.5);
+    color: var(--hf-text);
+  }
+  #hf-site .hf-tab-panel {
+    display: none;
+    animation: hfFadeSlide 0.35s ease;
+  }
+  #hf-site .hf-tab-panel.active {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 28px;
+    align-items: center;
+  }
+  @keyframes hfFadeSlide {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  #hf-site .hf-tab-panel h3 {
+    font-family: var(--hf-font-display);
+    font-size: 1.5rem;
+    color: var(--hf-text);
+    margin: 0 0 12px;
+  }
+  #hf-site .hf-tab-panel p {
+    color: var(--hf-muted);
+    margin: 0 0 16px;
+  }
+  #hf-site .hf-tab-highlight {
+    background: rgba(7, 9, 17, 0.65);
+    border: 1px solid var(--hf-border);
+    border-radius: 18px;
+    padding: 24px;
+  }
+  #hf-site .hf-tab-highlight small {
+    display: block;
+    color: var(--hf-warm);
+    font-weight: 600;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  /* Testimonials */
+  #hf-site .hf-quote-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 22px;
+  }
+  #hf-site .hf-quote-text {
+    font-size: 0.97rem;
+    color: var(--hf-text) !important;
+    line-height: 1.7;
+  }
+  #hf-site .hf-person-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  #hf-site .hf-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: var(--hf-font-display);
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: #060913;
+    background: linear-gradient(135deg, var(--hf-warm), var(--hf-accent));
+    flex-shrink: 0;
+  }
+  #hf-site .hf-person-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--hf-text);
+  }
+  #hf-site .hf-person-role {
+    font-size: 0.84rem;
+    color: var(--hf-muted);
+  }
+  /* FAQ */
+  #hf-site .hf-faq-list {
+    margin-top: 34px;
+    display: grid;
+    gap: 14px;
+    max-width: 820px;
+  }
+  #hf-site .hf-faq-item {
+    background: var(--hf-surface);
+    border: 1px solid var(--hf-border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.25s ease;
+  }
+  #hf-site .hf-faq-item.open {
+    border-color: rgba(110, 231, 255, 0.36);
+  }
+  #hf-site .hf-faq-trigger {
+    width: 100%;
+    background: none;
+    border: 0;
+    padding: 20px 24px;
+    color: var(--hf-text);
+    font-family: var(--hf-font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    cursor: pointer;
+  }
+  #hf-site .hf-faq-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--hf-border);
+    display: grid;
+    place-items: center;
+    font-size: 1.1rem;
+    color: var(--hf-accent);
+    transition: transform 0.3s ease, background 0.3s ease;
+    flex-shrink: 0;
+  }
+  #hf-site .hf-faq-item.open .hf-faq-icon {
+    transform: rotate(45deg);
+    background: rgba(110, 231, 255, 0.14);
+  }
+  #hf-site .hf-faq-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #hf-site .hf-faq-item.open .hf-faq-body {
+    grid-template-rows: 1fr;
+  }
+  #hf-site .hf-faq-inner {
+    overflow: hidden;
+  }
+  #hf-site .hf-faq-inner p {
+    margin: 0;
+    padding: 0 24px 22px;
+    color: var(--hf-muted);
+    font-size: 0.96rem;
+  }
+  /* Contact */
+  #hf-site .hf-contact-box {
+    border-radius: 28px;
+    padding: 44px;
+    background: linear-gradient(145deg, rgba(110, 231, 255, 0.08), rgba(139, 123, 255, 0.07) 55%, rgba(255, 176, 136, 0.08));
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(18px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 38px;
+    align-items: center;
+  }
+  #hf-site .hf-form {
+    display: grid;
+    gap: 14px;
+  }
+  #hf-site .hf-input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(7, 9, 17, 0.72);
+    border: 1px solid var(--hf-border);
+    color: var(--hf-text);
+    font-family: var(--hf-font-body);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  #hf-site .hf-input:focus {
+    border-color: var(--hf-accent);
+    box-shadow: 0 0 0 3px rgba(110, 231, 255, 0.14);
+  }
+  #hf-site textarea.hf-input {
+    min-height: 110px;
+    resize: vertical;
+  }
+  #hf-site .hf-form-status {
+    font-size: 0.92rem;
+    color: #4ade80;
+    min-height: 22px;
+  }
+  /* Footer */
+  #hf-site .hf-footer {
+    border-top: 1px solid var(--hf-border);
+    padding: 34px 0 42px;
+    color: var(--hf-muted);
+    font-size: 0.9rem;
+  }
+  #hf-site .hf-footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  #hf-site .hf-footer-links {
+    display: flex;
+    gap: 22px;
+  }
+  #hf-site .hf-footer-links a:hover {
+    color: var(--hf-text);
+  }
+  /* Scroll Reveal */
+  #hf-site .hf-reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  #hf-site .hf-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  /* Responsive */
+  @media (max-width: 940px) {
+    #hf-site .hf-hero-grid, #hf-site .hf-split-grid, #hf-site .hf-contact-box, #hf-site .hf-tab-panel.active, #hf-site .hf-grid-3 {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 760px) {
+    #hf-site .hf-nav-links {
+      display: none;
+      position: absolute;
+      top: 74px;
+      left: 24px;
+      right: 24px;
+      flex-direction: column;
+      align-items: flex-start;
+      background: rgba(11, 15, 27, 0.96);
+      border: 1px solid var(--hf-border);
+      border-radius: 18px;
+      padding: 20px;
+      gap: 16px;
+    }
+    #hf-site .hf-nav-links.open {
+      display: flex;
+    }
+    #hf-site .hf-menu-toggle {
+      display: inline-flex;
+    }
+    #hf-site .hf-nav-actions .hf-btn {
+      display: none;
+    }
+    #hf-site .hf-contact-box {
+      padding: 28px 20px;
+    }
+    #hf-site .hf-section {
+      padding: 58px 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #hf-site *, #hf-site *::before, #hf-site *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+
+<div id="hf-site">
+
+  <!-- Ambient Futuristic Background -->
+  <div class="hf-ambient" aria-hidden="true">
+    <canvas class="hf-canvas" id="hf-ambient-canvas"></canvas>
+    <div class="hf-orb hf-orb-1"></div>
+    <div class="hf-orb hf-orb-2"></div>
+    <div class="hf-orb hf-orb-3"></div>
+    <div class="hf-grid"></div>
+  </div>
+
+  <!-- ===================================================================
+       NAVIGATION BAR — Edit your brand name and menu links here
+       =================================================================== -->
+  <header class="hf-header">
+    <div class="hf-container hf-nav-wrap">
+      <!-- EDIT: Brand Name -->
+      <a href="#hf-top" class="hf-brand">
+        <span class="hf-brand-mark" aria-hidden="true"></span>
+        <span>WElearn</span>
+      </a>
+
+      <!-- EDIT: Navigation Links -->
+      <ul class="hf-nav-links" id="hf-nav-links">
+        <li><a href="#hf-about">About</a></li>
+        <li><a href="#hf-services">Services</a></li>
+        <li><a href="#hf-process">How We Work</a></li>
+        <li><a href="#hf-faq">FAQ</a></li>
+        <li><a href="#hf-contact">Contact</a></li>
+      </ul>
+
+      <div class="hf-nav-actions">
+        <!-- EDIT: Top Right Button -->
+        <a href="#hf-contact" class="hf-btn hf-btn-primary hf-btn-sm">Say Hello</a>
+        <button type="button" class="hf-menu-toggle" id="hf-menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="hf-top">
+
+    <!-- ===================================================================
+         HERO SECTION — Edit your main headline, intro text & quick stats
+         =================================================================== -->
+    <section class="hf-section hf-hero">
+      <div class="hf-container hf-hero-grid">
+        <div class="hf-reveal visible">
+          <!-- EDIT: Availability Pill -->
+          <div class="hf-status-pill">
+            <span class="hf-pulse-dot" aria-hidden="true"></span>
+            <span>Open for new projects &amp; friendly chats</span>
+          </div>
+
+          <!-- EDIT: Hero Headline -->
+          <h1>
+            Thoughtful websites built for <span class="hf-gradient-text">real humans.</span>
+          </h1>
+
+          <!-- EDIT: Hero Description -->
+          <p class="hf-hero-copy">
+            We blend calm, futuristic design with warm, honest storytelling—so your corner of the internet feels alive, welcoming, and effortless to update anytime.
+          </p>
+
+          <!-- EDIT: Hero Buttons -->
+          <div class="hf-hero-cta">
+            <a href="#hf-contact" class="hf-btn hf-btn-primary">Start a Conversation</a>
+            <a href="#hf-process" class="hf-btn hf-btn-ghost">See How It Works</a>
+          </div>
+
+          <!-- EDIT: Small Trust Note -->
+          <div class="hf-hero-note">
+            <span class="hf-warm-badge">No jargon.</span>
+            <span>Just clean HTML, gentle motion, and human support.</span>
+          </div>
+        </div>
+
+        <!-- EDIT: Hero Right Card Stats -->
+        <div class="hf-hero-card hf-reveal visible">
+          <div class="hf-card-top">
+            <div class="hf-mini-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="hf-mini-tag">Human-First Studio</span>
+          </div>
+
+          <div class="hf-stat-list">
+            <div class="hf-stat-item">
+              <div class="hf-stat-label">Happy teams helped</div>
+              <div class="hf-stat-value" data-hf-count="48" data-hf-suffix="+">48+</div>
+            </div>
+            <div class="hf-stat-item">
+              <div class="hf-stat-label">Average page load feel</div>
+              <div class="hf-stat-value" data-hf-count="99" data-hf-suffix="%">99%</div>
+            </div>
+            <div class="hf-stat-item">
+              <div class="hf-stat-label">Plain-text editable</div>
+              <div class="hf-stat-value" data-hf-count="100" data-hf-suffix="%">100%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ABOUT SECTION — Edit your story and core values
+         =================================================================== -->
+    <section class="hf-section" id="hf-about">
+      <div class="hf-container hf-split-grid">
+        <div class="hf-reveal">
+          <span class="hf-eyebrow">Our Story</span>
+          <!-- EDIT: About Heading -->
+          <h2 class="hf-title">Technology should feel like a helpful neighbor, not a maze.</h2>
+          <!-- EDIT: About Paragraph -->
+          <p class="hf-subtitle">
+            Too many modern sites feel cold, robotic, or impossible to edit without calling a developer. We started WElearn to bring back warmth and clarity—combining smooth, forward-looking motion with plain HTML you truly own.
+          </p>
+        </div>
+
+        <div class="hf-principles hf-reveal">
+          <!-- EDIT: Principle 1 -->
+          <div class="hf-principle">
+            <span class="hf-principle-num">01</span>
+            <div>
+              <h4>Real voices over buzzwords</h4>
+              <p>We write copy the way people actually talk—clear, kind, and easy to skim in seconds.</p>
+            </div>
+          </div>
+          <!-- EDIT: Principle 2 -->
+          <div class="hf-principle">
+            <span class="hf-principle-num">02</span>
+            <div>
+              <h4>Motion with a purpose</h4>
+              <p>Subtle glowing surfaces and smooth reveals guide attention without ever slowing your visitors down.</p>
+            </div>
+          </div>
+          <!-- EDIT: Principle 3 -->
+          <div class="hf-principle">
+            <span class="hf-principle-num">03</span>
+            <div>
+              <h4>Edit any word in seconds</h4>
+              <p>Every heading and paragraph sits right inside clean HTML comments—no complex build tools required.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SERVICES SECTION — Edit what you offer
+         =================================================================== -->
+    <section class="hf-section" id="hf-services">
+      <div class="hf-container">
+        <div class="hf-reveal">
+          <span class="hf-eyebrow">What We Do</span>
+          <!-- EDIT: Services Heading -->
+          <h2 class="hf-title">Everything you need for a standout home online.</h2>
+          <p class="hf-subtitle">Simple packages, transparent timelines, and zero lock-in.</p>
+        </div>
+
+        <div class="hf-grid-3">
+          <!-- EDIT: Service Card 1 -->
+          <article class="hf-card hf-reveal">
+            <div class="hf-icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+            </div>
+            <h3>Custom Web Design</h3>
+            <p>Tailored layouts with luminous glass details, clear typography, and effortless mobile flow.</p>
+            <ul class="hf-clean-list">
+              <li>Responsive on every screen</li>
+              <li>Custom color palette</li>
+              <li>Accessible contrast &amp; spacing</li>
+            </ul>
+          </article>
+
+          <!-- EDIT: Service Card 2 -->
+          <article class="hf-card hf-reveal">
+            <div class="hf-icon-box warm" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3>WordPress &amp; Clean HTML</h3>
+            <p>Drop-in HTML blocks crafted to sit cleanly inside WordPress without heavy plugins or bloat.</p>
+            <ul class="hf-clean-list">
+              <li>Paste straight into Custom HTML</li>
+              <li>Scoped styles that stay safe</li>
+              <li>Zero external dependencies</li>
+            </ul>
+          </article>
+
+          <!-- EDIT: Service Card 3 -->
+          <article class="hf-card hf-reveal">
+            <div class="hf-icon-box" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+              </svg>
+            </div>
+            <h3>Humanized Copy &amp; Care</h3>
+            <p>Friendly messaging that connects with real readers, plus gentle guidance whenever you want updates.</p>
+            <ul class="hf-clean-list">
+              <li>Clear, warm storytelling</li>
+              <li>Simple plain-text editing</li>
+              <li>Real human check-ins</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         INTERACTIVE PROCESS TABS — Edit your workflow steps
+         =================================================================== -->
+    <section class="hf-section" id="hf-process">
+      <div class="hf-container">
+        <div class="hf-reveal">
+          <span class="hf-eyebrow">How We Work</span>
+          <!-- EDIT: Process Heading -->
+          <h2 class="hf-title">Calm, step-by-step from idea to launch.</h2>
+          <p class="hf-subtitle">Click through each phase to see how simple it feels.</p>
+        </div>
+
+        <div class="hf-tabs-shell hf-reveal">
+          <div class="hf-tab-buttons" role="tablist" aria-label="Project phases">
+            <button type="button" class="hf-tab-btn active" role="tab" aria-selected="true" data-hf-tab="hf-step-1">01. Listen &amp; Sketch</button>
+            <button type="button" class="hf-tab-btn" role="tab" aria-selected="false" data-hf-tab="hf-step-2">02. Craft &amp; Animate</button>
+            <button type="button" class="hf-tab-btn" role="tab" aria-selected="false" data-hf-tab="hf-step-3">03. Launch &amp; Hand Over</button>
+          </div>
+
+          <!-- EDIT: Tab 1 Content -->
+          <div class="hf-tab-panel active" id="hf-step-1" role="tabpanel">
+            <div>
+              <h3>We start with a real conversation.</h3>
+              <p>No 20-page questionnaires. We talk about who you help, what makes your work special, and what kind of feeling visitors should have the moment your page opens.</p>
+              <a href="#hf-contact" class="hf-btn hf-btn-ghost hf-btn-sm">Book a quick chat</a>
+            </div>
+            <div class="hf-tab-highlight">
+              <small>Typical timeframe: Days 1–3</small>
+              <p>You walk away with a clear page outline and draft words written in your natural voice.</p>
+            </div>
+          </div>
+
+          <!-- EDIT: Tab 2 Content -->
+          <div class="hf-tab-panel" id="hf-step-2" role="tabpanel">
+            <div>
+              <h3>Smooth futuristic polish, zero clutter.</h3>
+              <p>We shape the layout, tune the ambient glow, and add lightweight scroll and hover animations that feel responsive and snappy on both laptops and phones.</p>
+              <a href="#hf-services" class="hf-btn hf-btn-ghost hf-btn-sm">Explore features</a>
+            </div>
+            <div class="hf-tab-highlight">
+              <small>Typical timeframe: Days 4–8</small>
+              <p>You get a live preview link so you can click around and tweak wording together in real time.</p>
+            </div>
+          </div>
+
+          <!-- EDIT: Tab 3 Content -->
+          <div class="hf-tab-panel" id="hf-step-3" role="tabpanel">
+            <div>
+              <h3>Yours to edit anytime, anywhere.</h3>
+              <p>Whether you host a single index.html file or paste this block straight into WordPress, every single sentence is clearly labeled so you stay in full control.</p>
+              <a href="#hf-faq" class="hf-btn hf-btn-ghost hf-btn-sm">Read editing FAQ</a>
+            </div>
+            <div class="hf-tab-highlight">
+              <small>Typical timeframe: Day 9+</small>
+              <p>Includes a short plain-English guide and friendly follow-up support whenever you need a hand.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TESTIMONIALS — Edit real client quotes
+         =================================================================== -->
+    <section class="hf-section" id="hf-testimonials">
+      <div class="hf-container">
+        <div class="hf-reveal">
+          <span class="hf-eyebrow">Kind Words</span>
+          <!-- EDIT: Testimonials Heading -->
+          <h2 class="hf-title">Loved by founders, makers, and small teams.</h2>
+        </div>
+
+        <div class="hf-grid-3">
+          <!-- EDIT: Testimonial 1 -->
+          <article class="hf-card hf-quote-card hf-reveal">
+            <p class="hf-quote-text">“I opened the HTML file expecting confusing code, and instead every heading had a friendly comment telling me right where to type. We updated our entire launch page in ten minutes.”</p>
+            <div class="hf-person-row">
+              <div class="hf-avatar" aria-hidden="true">ML</div>
+              <div>
+                <div class="hf-person-name">Maya Lin</div>
+                <div class="hf-person-role">Founder, Sunbeam Roasters</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- EDIT: Testimonial 2 -->
+          <article class="hf-card hf-quote-card hf-reveal">
+            <p class="hf-quote-text">“The animations feel futuristic and sleek, yet our customers always tell us the site feels warm and approachable. That balance is surprisingly hard to find.”</p>
+            <div class="hf-person-row">
+              <div class="hf-avatar" aria-hidden="true">DR</div>
+              <div>
+                <div class="hf-person-name">Daniel Reyes</div>
+                <div class="hf-person-role">Co-creator, Fieldnote App</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- EDIT: Testimonial 3 -->
+          <article class="hf-card hf-quote-card hf-reveal">
+            <p class="hf-quote-text">“Pasting the WordPress HTML block worked on the very first try without breaking our header or slowing down mobile visitors. Truly refreshing.”</p>
+            <div class="hf-person-row">
+              <div class="hf-avatar" aria-hidden="true">SA</div>
+              <div>
+                <div class="hf-person-name">Sana Ahmed</div>
+                <div class="hf-person-role">Independent Design Coach</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FAQ SECTION — Edit questions and answers
+         =================================================================== -->
+    <section class="hf-section" id="hf-faq">
+      <div class="hf-container">
+        <div class="hf-reveal">
+          <span class="hf-eyebrow">Questions</span>
+          <!-- EDIT: FAQ Heading -->
+          <h2 class="hf-title">Quick, honest answers.</h2>
+        </div>
+
+        <div class="hf-faq-list hf-reveal">
+          <!-- EDIT: FAQ 1 -->
+          <div class="hf-faq-item open">
+            <button type="button" class="hf-faq-trigger" aria-expanded="true">
+              <span>How easy is it to edit the text on this site?</span>
+              <span class="hf-faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="hf-faq-body">
+              <div class="hf-faq-inner">
+                <p>Super easy. Every visible word sits directly in plain HTML—never hidden inside JavaScript. Just search for any sentence or look for the EDIT notes and replace the words.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- EDIT: FAQ 2 -->
+          <div class="hf-faq-item">
+            <button type="button" class="hf-faq-trigger" aria-expanded="false">
+              <span>Can I use this inside WordPress?</span>
+              <span class="hf-faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="hf-faq-body">
+              <div class="hf-faq-inner">
+                <p>Yes! Paste this entire snippet into a WordPress <strong>Custom HTML</strong> block (or Elementor HTML widget). All styles are safely scoped under <code>#hf-site</code> so they won't clash with your theme.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- EDIT: FAQ 3 -->
+          <div class="hf-faq-item">
+            <button type="button" class="hf-faq-trigger" aria-expanded="false">
+              <span>Do I need any special software or plugins?</span>
+              <span class="hf-faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="hf-faq-body">
+              <div class="hf-faq-inner">
+                <p>Nope. Everything—layout, futuristic animations, and interactive tabs—runs cleanly in pure HTML, CSS, and lightweight vanilla JavaScript.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- EDIT: FAQ 4 -->
+          <div class="hf-faq-item">
+            <button type="button" class="hf-faq-trigger" aria-expanded="false">
+              <span>How do I change the colors to match my brand?</span>
+              <span class="hf-faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="hf-faq-body">
+              <div class="hf-faq-inner">
+                <p>At the top of the style block, update <code>--hf-accent</code>, <code>--hf-accent-2</code>, and <code>--hf-warm</code> with your own hex color codes. The buttons, glows, and highlights update automatically.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CONTACT SECTION — Edit your email address and message prompt
+         =================================================================== -->
+    <section class="hf-section" id="hf-contact">
+      <div class="hf-container">
+        <div class="hf-contact-box hf-reveal">
+          <div>
+            <span class="hf-eyebrow">Say Hello</span>
+            <!-- EDIT: Contact Heading & Text -->
+            <h2 class="hf-title">Ready to build something human together?</h2>
+            <p class="hf-subtitle">
+              Drop a quick note below or email us directly at
+              <!-- EDIT: Your Email Address -->
+              <a href="mailto:hello@welearn.example" style="color: var(--hf-accent); text-decoration: underline;">hello@welearn.example</a>.
+              We reply like real people—usually within one business day.
+            </p>
+          </div>
+
+          <!-- NOTE: To receive live emails, add action="https://formspree.io/f/YOUR_ID" method="POST" -->
+          <form class="hf-form" id="hf-contact-form">
+            <input type="text" class="hf-input" name="name" placeholder="Your name" required />
+            <input type="email" class="hf-input" name="email" placeholder="Your email address" required />
+            <textarea class="hf-input" name="message" placeholder="Tell us a little about what you're building..." required></textarea>
+            <button type="submit" class="hf-btn hf-btn-primary">Send Message</button>
+            <div class="hf-form-status" id="hf-form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===================================================================
+       FOOTER — Edit copyright and footer links
+       =================================================================== -->
+  <footer class="hf-footer">
+    <div class="hf-container hf-footer-row">
+      <!-- EDIT: Footer Copyright -->
+      <div>© 2026 WElearn. Made with care &amp; curiosity.</div>
+      <div class="hf-footer-links">
+        <a href="#hf-about">About</a>
+        <a href="#hf-services">Services</a>
+        <a href="#hf-faq">FAQ</a>
+        <a href="#hf-top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('hf-site');
+    if (!root) return;
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* Mobile menu toggle */
+    var menuToggle = root.querySelector('#hf-menu-toggle');
+    var navLinks = root.querySelector('#hf-nav-links');
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener('click', function () {
+        var isOpen = navLinks.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+      navLinks.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          navLinks.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+    /* Scroll reveal */
+    var reveals = root.querySelectorAll('.hf-reveal');
+    if ('IntersectionObserver' in window && !reducedMotion) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      reveals.forEach(function (el) { observer.observe(el); });
+    } else {
+      reveals.forEach(function (el) { el.classList.add('visible'); });
+    }
+    /* Spotlight glow on cards */
+    root.querySelectorAll('.hf-card').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
+        card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
+      });
+    });
+    /* Smooth count-up numbers */
+    root.querySelectorAll('[data-hf-count]').forEach(function (el) {
+      var target = parseInt(el.getAttribute('data-hf-count'), 10);
+      var suffix = el.getAttribute('data-hf-suffix') || '';
+      if (reducedMotion || isNaN(target)) {
+        el.textContent = target + suffix;
+        return;
+      }
+      var duration = 1100;
+      var startTime = performance.now();
+      function step(now) {
+        var progress = Math.min((now - startTime) / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(target * eased) + suffix;
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+    /* Interactive process tabs */
+    var tabButtons = root.querySelectorAll('.hf-tab-btn');
+    var tabPanels = root.querySelectorAll('.hf-tab-panel');
+    tabButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var targetId = btn.getAttribute('data-hf-tab');
+        tabButtons.forEach(function (b) {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        tabPanels.forEach(function (p) { p.classList.remove('active'); });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        var panel = root.querySelector('#' + targetId);
+        if (panel) panel.classList.add('active');
+      });
+    });
+    /* FAQ accordion */
+    root.querySelectorAll('.hf-faq-trigger').forEach(function (trigger) {
+      trigger.addEventListener('click', function () {
+        var item = trigger.closest('.hf-faq-item');
+        var isOpen = item.classList.toggle('open');
+        trigger.setAttribute('aria-expanded', String(isOpen));
+      });
+    });
+    /* Friendly contact form feedback */
+    var form = root.querySelector('#hf-contact-form');
+    var status = root.querySelector('#hf-form-status');
+    if (form && status) {
+      form.addEventListener('submit', function (e) {
+        if (!form.getAttribute('action')) {
+          e.preventDefault();
+          var nameInput = form.querySelector('input[name="name"]');
+          var userName = nameInput && nameInput.value.trim() ? nameInput.value.trim() : 'friend';
+          status.textContent = 'Thanks, ' + userName + '! Your message preview is ready — connect Formspree or your WordPress form handler to deliver live.';
+          form.reset();
+        }
+      });
+    }
+    /* Subtle futuristic constellation canvas */
+    var canvas = root.querySelector('#hf-ambient-canvas');
+    if (canvas && !reducedMotion) {
+      var ctx = canvas.getContext('2d');
+      var particles = [];
+      var width = 0;
+      var height = 0;
+      function resize() {
+        width = canvas.width = root.offsetWidth || window.innerWidth;
+        height = canvas.height = root.offsetHeight || window.innerHeight;
+        var count = Math.min(48, Math.floor((width * height) / 36000));
+        particles = [];
+        for (var k = 0; k < count; k++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 1.6 + 0.6,
+            vx: (Math.random() - 0.5) * 0.25,
+            vy: (Math.random() - 0.5) * 0.25
+          });
+        }
+      }
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (var i = 0; i < particles.length; i++) {
+          var p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0) p.x = width;
+          if (p.x > width) p.x = 0;
+          if (p.y < 0) p.y = height;
+          if (p.y > height) p.y = 0;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(180, 225, 255, 0.45)';
+          ctx.fill();
+          for (var j = i + 1; j < particles.length; j++) {
+            var q = particles[j];
+            var dx = p.x - q.x;
+            var dy = p.y - q.y;
+            var dist = Math.hypot(dx, dy);
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = 'rgba(110, 231, 255, ' + ((1 - dist / 130) * 0.12) + ')';
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+      draw();
+    }
+  })();
+</script>
